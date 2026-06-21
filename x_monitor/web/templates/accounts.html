@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Accounts - X Monitor{% endblock %}
+{% block content %}
+<section class="section">
+  <h1>Accounts</h1>
+  <form method="post" action="/api/accounts" class="toolbar">
+    <label>Handle <input name="handle" placeholder="elonmusk" required></label>
+    <label>Interval <input name="interval_minutes" type="number" min="5" value="60"></label>
+    <label>Max <input name="max_posts_per_run" type="number" min="1" value="30"></label>
+    <label>Tags <input name="tags" placeholder="ai,macro"></label>
+    <label class="checkbox"><input name="enabled" type="checkbox" checked> Enabled</label>
+    <button type="submit">Add</button>
+  </form>
+</section>
+
+<section class="section">
+  <table>
+    <thead>
+      <tr>
+        <th>Handle</th><th>Status</th><th>Interval</th><th>Max</th><th>Tags</th>
+        <th>Last Status</th><th>Last Success</th><th>Next Fetch</th><th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for account in accounts %}
+        {% set state = states.get(account.handle, {}) %}
+        {% set edit_form = "edit-" ~ loop.index %}
+        <tr>
+          <td>@{{ account.handle }}</td>
+          <td>{{ "enabled" if account.enabled else "paused" }}</td>
+          <td><input form="{{ edit_form }}" name="interval_minutes" type="number" min="5" value="{{ account.interval_minutes }}"></td>
+          <td><input form="{{ edit_form }}" name="max_posts_per_run" type="number" min="1" value="{{ account.max_posts_per_run }}"></td>
+          <td><input form="{{ edit_form }}" name="tags" value="{{ account.tags | join(',') }}"></td>
+          <td>{{ state.get("last_status", "") }}</td>
+          <td>{{ state.get("last_success_at", "") }}</td>
+          <td>{{ state.get("next_fetch_at", "") }}</td>
+          <td class="actions">
+            <form id="{{ edit_form }}" data-method="PUT" action="/api/accounts/{{ account.handle }}">
+              <button type="submit">Save</button>
+            </form>
+            <form method="post" action="/api/accounts/{{ account.handle }}/fetch-now">
+              <button type="submit">Fetch</button>
+            </form>
+            {% if account.enabled %}
+              <form method="post" action="/api/accounts/{{ account.handle }}/pause">
+                <button type="submit">Pause</button>
+              </form>
+            {% else %}
+              <form method="post" action="/api/accounts/{{ account.handle }}/resume">
+                <button type="submit">Resume</button>
+              </form>
+            {% endif %}
+            <form method="post" action="/api/accounts/{{ account.handle }}/delete">
+              <button type="submit" class="danger">Delete</button>
+            </form>
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="9">No accounts</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

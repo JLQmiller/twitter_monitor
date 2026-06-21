@@ -1,0 +1,147 @@
+:root {
+  color-scheme: light;
+  --bg: #f7f8fa;
+  --panel: #ffffff;
+  --text: #18202a;
+  --muted: #667085;
+  --line: #d8dee8;
+  --accent: #0b766e;
+  --danger: #b42318;
+  --warn: #8a5a00;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 56px;
+  padding: 0 22px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.brand { font-weight: 700; color: var(--text); }
+.topbar nav { display: flex; gap: 14px; flex: 1; flex-wrap: wrap; }
+
+.page { max-width: 1280px; margin: 0 auto; padding: 22px; }
+.section { margin-bottom: 18px; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
+.grid { display: grid; gap: 12px; }
+.metrics { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.metrics div {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px;
+}
+.metrics span { display: block; color: var(--muted); font-size: 12px; }
+.metrics strong { display: block; margin-top: 4px; overflow-wrap: anywhere; }
+
+h1, h2 { margin: 0 0 14px; letter-spacing: 0; }
+h1 { font-size: 26px; }
+h2 { font-size: 18px; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+th, td {
+  text-align: left;
+  vertical-align: top;
+  padding: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+th { color: var(--muted); font-weight: 600; background: #fbfcfe; }
+tr:last-child td { border-bottom: 0; }
+
+button, .button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--accent);
+  color: white;
+  cursor: pointer;
+  font: inherit;
+}
+
+button:hover, .button:hover { filter: brightness(0.96); text-decoration: none; }
+button.danger { background: var(--danger); border-color: var(--danger); }
+
+input, textarea {
+  width: 100%;
+  min-height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px 8px;
+  font: inherit;
+  background: white;
+}
+
+label { display: grid; gap: 5px; color: var(--muted); }
+.checkbox { display: flex; align-items: center; gap: 8px; color: var(--text); }
+.checkbox input { width: auto; min-height: auto; }
+.toolbar { display: flex; align-items: end; gap: 10px; flex-wrap: wrap; }
+.toolbar label { min-width: 150px; }
+.actions, .actions form { display: flex; gap: 6px; flex-wrap: wrap; }
+.inline-edit { display: contents; }
+.settings-grid { display: grid; gap: 14px; max-width: 760px; }
+.post-text { max-width: 520px; white-space: pre-wrap; }
+.markdown-box { min-height: 560px; resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.reports-layout { grid-template-columns: minmax(320px, 0.75fr) minmax(0, 1.25fr); }
+
+.alert {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+}
+.alert.warning { border-left-color: var(--warn); }
+.alert.error { border-left-color: var(--danger); color: var(--danger); }
+
+.login-body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+.login-panel {
+  width: min(420px, 100%);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 24px;
+}
+.stack { display: grid; gap: 14px; }
+
+@media (max-width: 820px) {
+  .topbar { align-items: flex-start; flex-direction: column; padding: 12px 16px; }
+  .split, .reports-layout { grid-template-columns: 1fr; }
+  .page { padding: 16px; }
+  table { display: block; overflow-x: auto; }
+}

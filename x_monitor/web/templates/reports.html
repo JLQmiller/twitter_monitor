@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Reports - X Monitor{% endblock %}
+{% block content %}
+<section class="section">
+  <h1>Reports</h1>
+  <form method="post" action="/api/analysis/daily">
+    <button type="submit">Generate Daily</button>
+  </form>
+</section>
+<section class="section split reports-layout">
+  <div>
+    <table>
+      <thead><tr><th>Created</th><th>Type</th><th>Title</th></tr></thead>
+      <tbody>
+        {% for report in reports %}
+          <tr>
+            <td>{{ report.created_at }}</td>
+            <td>{{ report.report_type }}</td>
+            <td><a href="/reports?report_id={{ report.id }}">{{ report.title }}</a></td>
+          </tr>
+        {% else %}
+          <tr><td colspan="3">No reports</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div>
+    {% if selected %}
+      <h2>{{ selected.title }}</h2>
+      <textarea class="markdown-box" readonly>{{ selected.markdown }}</textarea>
+      <a class="button" download="{{ selected.id }}.md" href="data:text/markdown;charset=utf-8,{{ selected.markdown | urlencode }}">Download</a>
+    {% else %}
+      <p>No report selected</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

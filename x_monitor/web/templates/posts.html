@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Posts - X Monitor{% endblock %}
+{% block content %}
+<section class="section">
+  <h1>Posts</h1>
+  <form method="get" action="/posts" class="toolbar">
+    <label>Handle <input name="handle" value="{{ handle }}"></label>
+    <label>Search <input name="q" value="{{ q }}"></label>
+    <button type="submit">Filter</button>
+    <a class="button" href="/posts/export.csv?handle={{ handle }}&q={{ q }}">Export CSV</a>
+  </form>
+</section>
+<section class="section">
+  <table>
+    <thead><tr><th>Seen</th><th>Author</th><th>Posted</th><th>Text</th><th>URL</th></tr></thead>
+    <tbody>
+      {% for post in posts %}
+        <tr>
+          <td>{{ post.first_seen_at }}</td>
+          <td>@{{ post.author_handle }}</td>
+          <td>{{ post.posted_at or "" }}</td>
+          <td class="post-text">{{ post.text }}</td>
+          <td>{% if post.url %}<a href="{{ post.url }}" rel="noreferrer">Open</a>{% endif %}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="5">No posts</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

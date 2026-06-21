@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Settings - X Monitor{% endblock %}
+{% block content %}
+<section class="section">
+  <h1>Settings</h1>
+  <form method="post" action="/api/settings" class="settings-grid">
+    <label class="checkbox"><input type="checkbox" name="risk_acknowledged" {% if settings.risk_acknowledged %}checked{% endif %}> {{ risk_ack_text }}</label>
+    <label class="checkbox"><input type="checkbox" name="global_enabled" {% if settings.global_enabled %}checked{% endif %}> Global enabled</label>
+    <label>Default interval <input type="number" name="default_interval_minutes" min="5" value="{{ settings.default_interval_minutes }}"></label>
+    <label>Jitter percent <input type="number" name="jitter_percent" min="0" max="100" value="{{ settings.jitter_percent }}"></label>
+    <label>Failure cooldown <input type="number" name="failure_cooldown_minutes" min="1" value="{{ settings.failure_cooldown_minutes }}"></label>
+    <label>Browser profile <input name="browser_profile_dir" value="{{ settings.browser_profile_dir }}"></label>
+    <label>Browser timeout <input type="number" name="browser_timeout_seconds" min="10" value="{{ settings.browser_timeout_seconds }}"></label>
+    <label class="checkbox"><input type="checkbox" name="daily_brief_enabled" {% if settings.daily_brief_enabled %}checked{% endif %}> Daily brief enabled</label>
+    <label>Daily brief time <input name="daily_brief_time" value="{{ settings.daily_brief_time }}"></label>
+    <label>Analysis since hours <input type="number" name="analysis_since_hours" min="1" value="{{ settings.analysis_since_hours }}"></label>
+    <label>Analysis max posts <input type="number" name="analysis_max_posts" min="1" value="{{ settings.analysis_max_posts }}"></label>
+    <label>LLM provider <input name="llm_provider" value="{{ settings.llm_provider }}"></label>
+    <label>LLM model <input name="llm_model" value="{{ settings.llm_model }}"></label>
+    <label>Quiet hours <input name="quiet_hours" placeholder="23:00-07:00" value="{{ settings.quiet_hours }}"></label>
+    <button type="submit">Save Settings</button>
+  </form>
+</section>
+{% endblock %}

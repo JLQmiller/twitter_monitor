@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - X Monitor{% endblock %}
+{% block content %}
+<section class="section">
+  <h1>Dashboard</h1>
+  {% if not settings.risk_acknowledged %}
+    <div class="alert warning">
+      <strong>Risk acknowledgement required</strong>
+      <p>{{ risk_ack_text }}</p>
+      <a class="button" href="/settings">Settings</a>
+    </div>
+  {% endif %}
+  <div class="grid metrics">
+    <div><span>System</span><strong>{{ "enabled" if settings.global_enabled else "paused" }}</strong></div>
+    <div><span>Risk</span><strong>{{ "confirmed" if settings.risk_acknowledged else "pending" }}</strong></div>
+    <div><span>Browser</span><strong>{{ "busy" if browser_busy else "idle" }}</strong></div>
+    <div><span>Task</span><strong>{{ current_task or "none" }}</strong></div>
+    <div><span>Login</span><strong>{{ login_status }}</strong></div>
+    <div><span>Fetches Today</span><strong>{{ today.runs }}</strong></div>
+    <div><span>New Posts Today</span><strong>{{ today.posts_new }}</strong></div>
+  </div>
+</section>
+
+<section class="section split">
+  <div>
+    <h2>Due Accounts</h2>
+    <table>
+      <thead><tr><th>Handle</th><th>Interval</th><th>Max</th></tr></thead>
+      <tbody>
+        {% for account in due_accounts %}
+          <tr><td>@{{ account.handle }}</td><td>{{ account.interval_minutes }}m</td><td>{{ account.max_posts_per_run }}</td></tr>
+        {% else %}
+          <tr><td colspan="3">No due accounts</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div>
+    <h2>Recent Events</h2>
+    <table>
+      <thead><tr><th>Time</th><th>Level</th><th>Message</th></tr></thead>
+      <tbody>
+        {% for event in events %}
+          <tr><td>{{ event.created_at }}</td><td>{{ event.level }}</td><td>{{ event.message }}</td></tr>
+        {% else %}
+          <tr><td colspan="3">No events</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
